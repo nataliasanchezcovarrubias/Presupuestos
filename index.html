@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura Financiera | U4A3</title>
+  <style>
+    :root {
+      --bg-dark: #121212;
+      --bg-card: #1e1e1e;
+      --bg-input: #2a2a2a;
+      --border: #363636;
+      --orange: #ff6b00;
+      --orange-hover: #e05e00;
+      --text-white: #ffffff;
+      --text-muted: #b5b5b5;
+      --placeholder: #7a7a7a;
+      --success: #2ecc71;
+      --danger: #e74c3c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      line-height: 1.5;
+      padding-bottom: 3rem;
+    }
+
+    header {
+      background-color: #0b0b0b;
+      border-bottom: 3px solid var(--orange);
+      padding: 1.1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    header h1 span {
+      color: var(--orange);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      background-color: var(--bg-input);
+      color: var(--text-white);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      border-color: var(--orange);
+    }
+
+    .btn-primary {
+      background-color: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--orange-hover);
+    }
+
+    .btn-danger {
+      background-color: transparent;
+      border-color: var(--danger);
+      color: var(--danger);
+      padding: 0.25rem 0.55rem;
+      font-size: 0.78rem;
+    }
+
+    .btn-danger:hover {
+      background-color: var(--danger);
+      color: #ffffff;
+    }
+
+    nav {
+      background-color: var(--bg-card);
+      padding: 0 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.95rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--text-white);
+      border-bottom-color: var(--orange);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 1.8rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.45rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--orange);
+      margin-bottom: 0.45rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-help {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .status-center {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 8px;
+      padding: 1.05rem;
+    }
+
+    .kpi-box.highlight {
+      background-color: #ffffff;
+      color: #121212;
+      border-left: 6px solid var(--orange);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kpi-box.highlight .kpi-label {
+      color: #555555;
+    }
+
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-top: 0.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    input, select {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-white);
+      padding: 0.55rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.9rem;
+    }
+
+    input::placeholder {
+      color: var(--placeholder);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--orange);
+    }
+
+    .duration-pill {
+      background-color: rgba(255, 107, 0, 0.15);
+      border: 1px solid var(--orange);
+      color: var(--orange);
+      padding: 0.55rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+      background-color: #161616;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.95rem;
+      margin: 0.85rem 0 1rem 0;
+      font-size: 0.85rem;
+    }
+
+    .pc-box {
+      padding: 0.65rem 0.8rem;
+      border-radius: 5px;
+      background-color: var(--bg-card);
+    }
+
+    .pc-box.pros {
+      border-left: 3px solid var(--success);
+    }
+
+    .pc-box.contras {
+      border-left: 3px solid var(--danger);
+    }
+
+    .pc-box strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .pc-box.pros strong { color: var(--success); }
+    .pc-box.contras strong { color: var(--danger); }
+
+    .inline-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+      margin-bottom: 1.1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background-color: #151515;
+      color: var(--orange);
+      text-align: left;
+      padding: 0.68rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 0.62rem 0.68rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .empty-row td {
+      text-align: center;
+      color: var(--placeholder);
+      font-style: italic;
+      padding: 1rem;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .total-row td {
+      font-weight: 800;
+      background-color: #161616;
+      border-top: 2px solid var(--orange);
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 24px;
+      background-color: var(--bg-input);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      margin: 0.9rem 0;
+    }
+
+    .bar-segment {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .legend {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      justify-content: center;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .status-pill {
+      padding: 0.22rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .status-propuesto {
+      background-color: rgba(255, 107, 0, 0.2);
+      color: var(--orange);
+      border: 1px solid var(--orange);
+    }
+
+    .status-aprobado {
+      background-color: rgba(46, 204, 113, 0.2);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+
+    .exec-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.8rem;
+      font-size: 0.88rem;
+    }
+
+    .exec-meta-item strong {
+      color: var(--orange);
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    .exec-just-note {
+      margin-top: 0.85rem;
+      padding: 0.7rem 0.9rem;
+      background-color: #161616;
+      border-left: 3px solid var(--orange);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      body { background: #ffffff; color: #000000; padding: 0; }
+      header, nav, .toolbar, .no-print { display: none !important; }
+      .section { display: none !important; }
+      #cap4 { display: block !important; }
+      main { margin: 0; max-width: 100%; padding: 0; }
+      .card, .kpi-box {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cccccc !important;
+        page-break-inside: avoid;
+      }
+      .card-title { color: #000000 !important; }
+      th { background: #f2f2f2 !important; color: #000000 !important; border-bottom: 2px solid #000; }
+      td, .kpi-label, .card-help, .exec-meta-item strong, .exec-just-note { color: #000000 !important; background: #fff !important; }
+      .total-row td { background: #eaeaea !important; border-top: 2px solid #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>PRESUPUESTO <span>DE PROYECTO</span> | U4A3</h1>
+      <small style="color: var(--text-muted);">Plantilla Reutilizable de Estimación y Control</small>
+    </div>
+    <div class="toolbar">
+      <button class="btn" onclick="cargarPolaris()">Cargar POLARIS</button>
+      <button class="btn" onclick="document.getElementById('input-json').click()">Importar JSON</button>
+      <input type="file" id="input-json" accept=".json,application/json" style="display:none;" onchange="importarJSON(event)" />
+      <button class="btn" onclick="exportarJSON()">Exportar JSON</button>
+      <button class="btn" onclick="limpiarTodo()">Vaciar Todo</button>
+      <button class="btn btn-primary" onclick="imprimirResumen()">Imprimir Resumen Ejecutivo</button>
+    </div>
+  </header>
+
+  <nav>
+    <button class="tab-btn active" onclick="cambiarTab('cap1', this)">1. Proyecto y WBS</button>
+    <button class="tab-btn" onclick="cambiarTab('cap2', this)">2. Recursos y Costos</button>
+    <button class="tab-btn" onclick="cambiarTab('cap3', this)">3. Riesgos y Reservas</button>
+    <button class="tab-btn" onclick="cambiarTab('cap4', this)">4. Resumen Ejecutivo</button>
+  </nav>
+
+  <main>
+    <!-- PESTAÑA 1: PROYECTO Y WBS -->
+    <section id="cap1" class="section active">
+      <div class="card">
+        <div class="card-title">Ficha Maestra del Proyecto</div>
+        <p class="card-help">Define quién responde por el presupuesto, la moneda y las fechas reales para calcular la duración exacta.</p>
+        <div class="status-center">
+          <span id="badge-estado" class="status-pill status-propuesto">V0.1 / Propuesto</span>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Nombre del Proyecto</label>
+            <input type="text" id="proy-nombre" placeholder="Ej. Campaña de marketing digital POLARIS" oninput="guardarYCalcular()" />
+          </div>
+          <div class="form-group">
+            <label>Responsable / Líder del Proyecto</label>
+            <input type="text" id="proy-responsable" placeholder="Ej. Natalia Sánchez Covarrubias - Líder de Proyecto" oninput="guardarYCalcular()" />
+          </div>
+          <div class="form-group">
+            <label>Patrocinador / Cliente</label>
+            <input type="text" id="proy-patrocinador" placeholder="Ej. Pandora Animation Studio" oninput="guardarYCalcular()" />
+          </div>
+          <div class="form-group">
+            <label>Moneda del Presupuesto</label>
+            <select id="proy-moneda" onchange="guardarYCalcular()">
+              <option value="MXN">MXN - Peso Mexicano ($)</option>
+              <option value="USD">USD - Dólar Estadounidense ($)</option>
+              <option value="EUR">EUR - Euro (€)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Fecha de Inicio</label>
+            <input type="date" id="proy-inicio" onchange="guardarYCalcular()" />
+          </div>
+          <div class="form-group">
+            <label>Fecha de Fin</label>
+            <input type="date" id="proy-fin" onchange="guardarYCalcular()" />
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>Duración Calculada Automáticamente</label>
+            <div class="duration-pill" id="duracion-calculada">Selecciona fecha de inicio y fin para calcular meses y días</div>
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>Objetivo del Proyecto</label>
+            <input type="text" id="proy-objetivo" placeholder="Ej. Qué problema resuelve y qué producto final se entregará" oninput="guardarYCalcular()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Estructura de Desglose del Trabajo (WBS / EDT)</div>
+        <p class="card-help">Si es un bloque principal déjalo sin padre ("Nivel Raíz"). Si es sub-actividad, elige un padre que ya exista arriba.</p>
+        <div class="inline-form">
+          <div class="form-group">
+            <label>ID WBS</label>
+            <input type="text" id="wbs-id" placeholder="Ej. 1 o 1.1.1" />
+          </div>
+          <div class="form-group">
+            <label>Bloque Padre</label>
+            <select id="wbs-padre">
+              <option value="">Ninguno (Nivel Raíz)</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Nombre del Entregable o Actividad</label>
+            <input type="text" id="wbs-nombre" placeholder="Ej. Documento Antecedentes de Pandora Animation Studio" />
+          </div>
+          <div class="form-group">
+            <label>Responsable del Paquete</label>
+            <input type="text" id="wbs-resp" placeholder="Ej. Natalia Sánchez Covarrubias" />
+          </div>
+          <button class="btn btn-primary" onclick="agregarWBS()">+ Agregar</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID WBS</th>
+                <th>Bloque Padre</th>
+                <th>Entregable / Actividad</th>
+                <th>Responsable</th>
+                <th class="text-right">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-wbs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: RECURSOS Y COSTOS -->
+    <section id="cap2" class="section">
+      <div class="card">
+        <div class="card-title">Catálogo de Recursos (Personas, Equipo y Licencias)</div>
+        <p class="card-help">Registra tanto el nombre de la persona como su puesto (o el nombre del equipo/licencia) y su costo por unidad.</p>
+        <div class="inline-form">
+          <div class="form-group">
+            <label>ID Recurso</label>
+            <input type="text" id="rec-id" placeholder="Ej. RH-01" />
+          </div>
+          <div class="form-group">
+            <label>Tipo</label>
+            <select id="rec-tipo">
+              <option value="Humano">Humano</option>
+              <option value="Tecnológico">Tecnológico</option>
+              <option value="Material">Material</option>
+              <option value="Servicio">Servicio</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nombre (Persona o Recurso)</label>
+            <input type="text" id="rec-nombre" placeholder="Ej. Natalia Sánchez Covarrubias" />
+          </div>
+          <div class="form-group">
+            <label>Puesto / Rol o Categoría</label>
+            <input type="text" id="rec-puesto" placeholder="Ej. Líder de Estrategia" />
+          </div>
+          <div class="form-group">
+            <label>Unidad</label>
+            <input type="text" id="rec-unidad" placeholder="Ej. Hora / Licencia" />
+          </div>
+          <div class="form-group">
+            <label>Tarifa Unitaria</label>
+            <input type="number" id="rec-tarifa" min="0" step="0.01" placeholder="Ej. 350" />
+          </div>
+          <button class="btn btn-primary" onclick="agregarRecurso()">+ Agregar</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tipo</th>
+                <th>Nombre</th>
+                <th>Puesto / Rol</th>
+                <th>Unidad</th>
+                <th class="text-right">Tarifa</th>
+                <th class="text-right">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-recursos"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Estimación de Costos Directos por Actividad</div>
+        <p class="card-help">Asigna recursos a cada paquete WBS. Lo ideal es asignar costos a los paquetes finales (ej. 1.1.1, 1.2.1, 2.1.1) para no duplicar.</p>
+        <div class="inline-form">
+          <div class="form-group">
+            <label>Actividad WBS</label>
+            <select id="est-wbs"></select>
+          </div>
+          <div class="form-group">
+            <label>Recurso (Nombre y Puesto)</label>
+            <select id="est-rec"></select>
+          </div>
+          <div class="form-group">
+            <label>Cantidad</label>
+            <input type="number" id="est-cant" min="0.5" step="0.5" placeholder="Ej. 20" />
+          </div>
+          <div class="form-group">
+            <label>Supuesto / Justificación</label>
+            <input type="text" id="est-supuesto" placeholder="Ej. Levantamiento y redacción" />
+          </div>
+          <button class="btn btn-primary" onclick="agregarEstimacion()">+ Calcular</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>WBS</th>
+                <th>Nombre y Puesto</th>
+                <th>Supuesto</th>
+                <th class="text-right">Cantidad</th>
+                <th class="text-right">Tarifa</th>
+                <th class="text-right">Importe</th>
+                <th class="text-right">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-estimaciones"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Costos Indirectos y Consolidación del Trabajo</div>
+        <p class="card-help">Registra tus gastos fijos compartidos por mes (internet, luz, equipo). La app los multiplica por los meses del proyecto y los reparte según el peso directo de cada actividad.</p>
+        <div class="inline-form">
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Concepto de Gasto Indirecto Mensual</label>
+            <input type="text" id="ind-concepto" placeholder="Ej. Internet, energía eléctrica y equipo" />
+          </div>
+          <div class="form-group">
+            <label>Costo Mensual ($)</label>
+            <input type="number" id="ind-mensual" min="0" step="0.01" placeholder="Ej. 1500" />
+          </div>
+          <button class="btn btn-primary" onclick="agregarIndirecto()">+ Agregar Gasto</button>
+        </div>
+        <div class="table-wrap" style="margin-bottom: 1rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Concepto Indirecto</th>
+                <th class="text-right">Costo Mensual</th>
+                <th class="text-right">Meses Proyecto</th>
+                <th class="text-right">Total Indirecto</th>
+                <th class="text-right">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-indirectos-detalle"></tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID WBS</th>
+                <th>Actividad</th>
+                <th class="text-right">Directos</th>
+                <th class="text-right">Indirectos</th>
+                <th class="text-right">Costo Estimado Trabajo</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-consolidacion"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: RIESGOS Y RESERVAS -->
+    <section id="cap3" class="section">
+      <div class="card">
+        <div class="card-title">Riesgos y Reserva de Contingencia</div>
+        <p class="card-help">Identifica riesgos conocidos en tus actividades. El Valor Monetario Esperado (VME = Probabilidad × Impacto) define cuánto dinero guardar.</p>
+        <div class="inline-form">
+          <div class="form-group">
+            <label>ID Riesgo</label>
+            <input type="text" id="rsk-id" placeholder="Ej. R-01" />
+          </div>
+          <div class="form-group">
+            <label>Actividad WBS</label>
+            <select id="rsk-wbs"></select>
+          </div>
+          <div class="form-group">
+            <label>Amenaza / Riesgo</label>
+            <input type="text" id="rsk-desc" placeholder="Ej. Demora en validación de requerimientos" />
+          </div>
+          <div class="form-group">
+            <label>Probabilidad (%)</label>
+            <input type="number" id="rsk-prob" min="1" max="100" placeholder="Ej. 25" />
+          </div>
+          <div class="form-group">
+            <label>Impacto ($)</label>
+            <input type="number" id="rsk-imp" min="0" placeholder="Ej. 4000" />
+          </div>
+          <div class="form-group">
+            <label>Plan de Respuesta</label>
+            <input type="text" id="rsk-resp" placeholder="Ej. Reuniones semanales de revisión" />
+          </div>
+          <button class="btn btn-primary" onclick="agregarRiesgo()">+ Agregar</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>WBS</th>
+                <th>Riesgo</th>
+                <th>Respuesta</th>
+                <th class="text-right">Prob.</th>
+                <th class="text-right">Impacto</th>
+                <th class="text-right">VME (Reserva)</th>
+                <th class="text-right">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-riesgos"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Reserva Gerencial</div>
+        <p class="card-help">Selecciona un escenario sugerido para comparar sus pros y contras, o captura un porcentaje personalizado según la incertidumbre de tu proyecto.</p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Escenario Sugerido (Guía de Decisión)</label>
+            <select id="escenario-gerencial" onchange="aplicarEscenarioGerencial()">
+              <option value="custom">-- Selecciona un escenario sugerido o escribe tu % --</option>
+              <option value="5">5% — Escenario Conservador (Alcance claro y equipo conocido)</option>
+              <option value="10">10% — Escenario Moderado (Dependencias externas o duración media-larga)</option>
+              <option value="15">15% — Escenario Alto (Alta incertidumbre, innovación o requisitos cambiantes)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>% de Reserva Gerencial Aplicado</label>
+            <input type="number" id="pct-gerencial" min="0" max="100" step="0.5" placeholder="Ej. 5 o 10" oninput="guardarYCalcular()" />
+          </div>
+        </div>
+
+        <div class="pros-cons-grid" id="panel-pros-contras">
+          <div class="pc-box pros">
+            <strong>Ventajas (Pros)</strong>
+            <span id="texto-pros">Selecciona un porcentaje sugerido arriba (5%, 10% o 15%) para ver sus ventajas y cuándo conviene aplicarlo.</span>
+          </div>
+          <div class="pc-box contras">
+            <strong>Desventajas / Riesgos (Contras)</strong>
+            <span id="texto-contras">Aquí verás qué comprometes al elegir un porcentaje muy bajo (riesgo de quedarte corto) o muy alto (presupuesto menos competitivo).</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Autoridad que Aprueba su Uso</label>
+            <input type="text" id="auth-gerencial" placeholder="Ej. Pandora Animation Studio / Dirección" oninput="guardarYCalcular()" />
+          </div>
+          <div class="form-group">
+            <label>Justificación del Porcentaje Elegido</label>
+            <input type="text" id="just-gerencial" placeholder="Ej. Se elige 5% porque el alcance está acotado y el equipo ya domina las herramientas" oninput="guardarYCalcular()" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: RESUMEN EJECUTIVO (ÚNICO QUE SE IMPRIME) -->
+    <section id="cap4" class="section">
+      <div class="card">
+        <div class="card-title">Resumen Ejecutivo del Proyecto</div>
+        <div class="status-center">
+          <span id="exec-estado" class="status-pill status-propuesto">V0.1 / Propuesto</span>
+        </div>
+        <div class="exec-meta-grid">
+          <div class="exec-meta-item">
+            <strong>Proyecto</strong>
+            <span id="exec-nombre">-</span>
+          </div>
+          <div class="exec-meta-item">
+            <strong>Responsable / Líder</strong>
+            <span id="exec-responsable">-</span>
+          </div>
+          <div class="exec-meta-item">
+            <strong>Patrocinador / Cliente</strong>
+            <span id="exec-patrocinador">-</span>
+          </div>
+          <div class="exec-meta-item">
+            <strong>Tiempo / Duración</strong>
+            <span id="exec-tiempo">-</span>
+          </div>
+          <div class="exec-meta-item" style="grid-column: 1 / -1;">
+            <strong>Objetivo del Proyecto</strong>
+            <span id="exec-objetivo">-</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi-box">
+          <div class="kpi-label">Costo Estimado del Trabajo</div>
+          <div class="kpi-value" id="kpi-trabajo">$0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Reserva Contingencia</div>
+          <div class="kpi-value" id="kpi-contingencia">$0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Línea Base de Costos</div>
+          <div class="kpi-value" id="kpi-lineabase" style="color: var(--orange);">$0</div>
+        </div>
+        <div class="kpi-box highlight">
+          <div class="kpi-label">Presupuesto Total</div>
+          <div class="kpi-value" id="kpi-total">$0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Composición Porcentual de la Inversión</div>
+        <p class="card-help" id="exec-tasa-ind"></p>
+        <div class="progress-bar-container" id="barra-composicion"></div>
+        <div class="legend" id="leyenda-composicion"></div>
+        <div class="exec-just-note" id="exec-justificacion-gerencial">
+          <strong>Criterio de Reserva Gerencial:</strong> Sin justificación capturada todavía.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Integración Presupuestaria</div>
+          <table>
+            <tbody>
+              <tr>
+                <td>Costos Directos</td>
+                <td class="text-right" id="int-directos">$0</td>
+              </tr>
+              <tr>
+                <td>Costos Indirectos</td>
+                <td class="text-right" id="int-indirectos">$0</td>
+              </tr>
+              <tr>
+                <td><strong>= Costo Estimado del Trabajo</strong></td>
+                <td class="text-right"><strong id="int-trabajo">$0</strong></td>
+              </tr>
+              <tr>
+                <td>+ Reserva de Contingencia (VME)</td>
+                <td class="text-right" id="int-contingencia">$0</td>
+              </tr>
+              <tr>
+                <td><strong>= Línea Base de Costos</strong></td>
+                <td class="text-right" style="color: var(--orange);"><strong id="int-lineabase">$0</strong></td>
+              </tr>
+              <tr>
+                <td>+ Reserva Gerencial</td>
+                <td class="text-right" id="int-gerencial">$0</td>
+              </tr>
+              <tr class="total-row">
+                <td>= PRESUPUESTO TOTAL</td>
+                <td class="text-right" id="int-total">$0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Equipo y Recursos Asignados</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Puesto / Categoría</th>
+                <th>Tipo</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-exec-equipo"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Control de Versiones y Autorización</div>
+        <div class="no-print" style="display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1rem;">
+          <button class="btn btn-primary" onclick="aprobarPresupuesto()">Aprobar Línea Base (V1.0)</button>
+          <button class="btn" onclick="revertirPropuesta()">Regresar a Propuesta (V0.1)</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Versión</th>
+              <th>Estado</th>
+              <th class="text-right">Monto Total</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-versiones"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const escenariosInfo = {
+      "5": {
+        pros: "Mantiene el presupuesto total competitivo y atractivo para el cliente; evita inflar costos innecesariamente cuando el alcance está bien cerrado y el equipo ya domina las herramientas.",
+        contras: "Deja un margen estrecho si aparecen cambios imprevistos de alcance, retrasos con terceros externos o imprevistos técnicos mayores; obliga a un control muy estricto.",
+        justificacion: "Se aplica 5% sobre la línea base porque el alcance está acotado, las actividades son conocidas por el equipo y se busca mantener una cotización competitiva sujeta a aprobación formal."
+      },
+      "10": {
+        pros: "Ofrece un equilibrio saludable entre competitividad y protección financiera; absorbe ajustes moderados de alcance, validaciones externas o variaciones de tiempo sin comprometer la rentabilidad.",
+        contras: "Eleva el monto total frente a una cotización mínima (5%), por lo que requiere explicarle claramente al patrocinador que este fondo solo se toca con autorización formal.",
+        justificacion: "Se aplica 10% sobre la línea base debido a las dependencias con validaciones externas y la ventana de ejecución del proyecto, equilibrando protección financiera y viabilidad."
+      },
+      "15": {
+        pros: "Brinda máxima cobertura ante entornos cambiantes, proyectos largos o soluciones innovadoras donde existen variables técnicas o de mercado difíciles de anticipar al inicio.",
+        contras: "Puede hacer que el presupuesto parezca elevado o poco competitivo si no se justifica con claridad la complejidad del entorno y el control de gobernanza sobre su uso.",
+        justificacion: "Se aplica 15% sobre la línea base por el nivel de incertidumbre externa y posibles ajustes evolutivos de alcance; su liberación queda condicionada a autorización expresa."
+      }
+    };
+
+    const estadoInicial = {
+      proyecto: {
+        nombre: "",
+        responsable: "",
+        patrocinador: "",
+        inicio: "",
+        fin: "",
+        moneda: "MXN",
+        objetivo: "",
+        estado: "Propuesto",
+        version: "V0.1"
+      },
+      escenarioGerencial: "custom",
+      pctGerencial: "",
+      authGerencial: "",
+      justGerencial: "",
+      wbs: [],
+      recursos: [],
+      estimaciones: [],
+      indirectos: [],
+      riesgos: [],
+      historial: [{ version: "V0.1", estado: "Propuesto", total: 0 }]
+    };
+
+    const datosPolaris = {
+      proyecto: {
+        nombre: "Campaña de Marketing Digital \"POLARIS\"",
+        responsable: "Natalia Sánchez Covarrubias - Líder de Proyecto",
+        patrocinador: "Pandora Animation Studio",
+        inicio: "2027-01-11",
+        fin: "2027-04-30",
+        moneda: "MXN",
+        objetivo: "Diseñar, ejecutar y medir una campaña de marketing digital para posicionar a Pandora Animation Studio y sus producciones.",
+        estado: "Propuesto",
+        version: "V0.1"
+      },
+      escenarioGerencial: "5",
+      pctGerencial: 5,
+      authGerencial: "Pandora Animation Studio / Dirección del Proyecto",
+      justGerencial: "Se aplica 5% sobre la línea base porque el alcance está acotado, las actividades son conocidas por el equipo y se busca mantener una cotización competitiva sujeta a aprobación formal.",
+      wbs: [
+        { id: "1", padre: "", nombre: "Levantamiento de requerimientos", resp: "Natalia Sánchez Covarrubias" },
+        { id: "1.1", padre: "1", nombre: "Caso Pandora Animation Studio", resp: "Natalia Sánchez Covarrubias" },
+        { id: "1.1.1", padre: "1.1", nombre: "Documento Antecedentes de Pandora Animation Studio", resp: "Natalia Sánchez Covarrubias" },
+        { id: "1.2", padre: "1", nombre: "Requerimientos de la Campaña Polaris", resp: "Jacqueline Durán Zúñiga" },
+        { id: "1.2.1", padre: "1.2", nombre: "Matriz de requerimientos", resp: "Jacqueline Durán Zúñiga" },
+        { id: "2", padre: "", nombre: "Análisis de mercado", resp: "Jorge Córdova Campero Calderón" },
+        { id: "2.1", padre: "2", nombre: "Definición del nicho", resp: "Jorge Córdova Campero Calderón" },
+        { id: "2.1.1", padre: "2.1", nombre: "Perfil de Buyer Persona", resp: "Jacqueline Durán Zúñiga" },
+        { id: "2.2", padre: "2", nombre: "Plataformas de redes sociales designadas", resp: "Luis Manuel Antonio Gutiérrez Hernández" },
+        { id: "2.2.1", padre: "2.2", nombre: "Reporte de Selección y Diagnóstico de Plataformas Digitales", resp: "Jorge Córdova Campero Calderón" },
+        { id: "2.3", padre: "2", nombre: "Estudios de competencia", resp: "Jorge Córdova Campero Calderón" },
+        { id: "2.3.1", padre: "2.3", nombre: "Análisis Benchmarking de Casas Productoras Emergentes", resp: "Jorge Córdova Campero Calderón" },
+        { id: "3", padre: "", nombre: "Plan de marketing", resp: "Luis Manuel Antonio Gutiérrez Hernández" },
+        { id: "3.1", padre: "3", nombre: "Metodología a utilizar", resp: "Jacqueline Durán Zúñiga" }
+      ],
+      recursos: [
+        { id: "RH-01", tipo: "Humano", nombre: "Natalia Sánchez Covarrubias", puesto: "Líder de Estrategia y Requerimientos", unidad: "Hora", tarifa: 350 },
+        { id: "RH-02", tipo: "Humano", nombre: "Jacqueline Durán Zúñiga", puesto: "Analista de Requerimientos y Metodología", unidad: "Hora", tarifa: 300 },
+        { id: "RH-03", tipo: "Humano", nombre: "Jorge Córdova Campero Calderón", puesto: "Investigador de Mercado y Benchmarking", unidad: "Hora", tarifa: 280 },
+        { id: "RH-04", tipo: "Humano", nombre: "Luis Manuel Antonio Gutiérrez Hernández", puesto: "Estratega Digital y Plan de Marketing", unidad: "Hora", tarifa: 320 },
+        { id: "RH-05", tipo: "Humano", nombre: "Evelyn Danahy Ruiz Arvizo", puesto: "Soporte y Seguimiento de Campaña", unidad: "Hora", tarifa: 250 }
+      ],
+      estimaciones: [
+        { wbs: "1.1.1", rec: "RH-01", cant: 12, supuesto: "Entrevistas y redacción de antecedentes del estudio" },
+        { wbs: "1.2.1", rec: "RH-02", cant: 14, supuesto: "Consolidación de requisitos de la campaña" },
+        { wbs: "2.1.1", rec: "RH-02", cant: 10, supuesto: "Definición de segmentos y buyer persona" },
+        { wbs: "2.2.1", rec: "RH-03", cant: 16, supuesto: "Diagnóstico de canales digitales" },
+        { wbs: "2.3.1", rec: "RH-03", cant: 18, supuesto: "Comparativa de casas productoras emergentes" },
+        { wbs: "3.1", rec: "RH-04", cant: 20, supuesto: "Estructuración metodológica del plan de marketing" }
+      ],
+      indirectos: [
+        { concepto: "Internet y conectividad del equipo", mensual: 900 },
+        { concepto: "Energía eléctrica y desgaste de equipo", mensual: 1100 }
+      ],
+      riesgos: [
+        { id: "R-01", wbs: "1.2.1", desc: "Cambios en prioridades de requerimientos con Pandora", prob: 25, imp: 4500, resp: "Validación temprana por entregable" },
+        { id: "R-02", wbs: "2.3.1", desc: "Información limitada de competidores emergentes", prob: 20, imp: 3000, resp: "Ampliar fuentes públicas y muestras" },
+        { id: "R-03", wbs: "3.1", desc: "Ajustes de calendario o alcance en el plan", prob: 30, imp: 5000, resp: "Revisión conjunta con el equipo" }
+      ],
+      historial: [{ version: "V0.1", estado: "Propuesto", total: 0 }]
+    };
+
+    let appData = JSON.parse(localStorage.getItem("u4a3_v5")) || JSON.parse(JSON.stringify(estadoInicial));
+
+    function fmt(valor) {
+      const moneda = appData.proyecto.moneda || "MXN";
+      return new Intl.NumberFormat("es-MX", { style: "currency", currency: moneda }).format(valor || 0);
+    }
+
+    function calcularDuracion() {
+      const ini = appData.proyecto.inicio;
+      const fin = appData.proyecto.fin;
+      if (!ini || !fin) return { texto: "Sin fechas definidas", mesesDecimal: 1 };
+
+      const d1 = new Date(ini + "T00:00:00");
+      const d2 = new Date(fin + "T00:00:00");
+      if (d2 < d1) return { texto: "Error: La fecha fin es anterior al inicio", mesesDecimal: 1 };
+
+      const diffTime = Math.abs(d2 - d1);
+      const totalDias = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+      const meses = Math.floor(totalDias / 30.4375);
+      const diasRestantes = Math.round(totalDias - (meses * 30.4375));
+      const mesesDecimal = Math.max(1, +(totalDias / 30.4375).toFixed(2));
+
+      return {
+        texto: `${meses} mes(es) y ${diasRestantes} día(s) (${totalDias} días naturales)`,
+        mesesDecimal
+      };
+    }
+
+    function actualizarPanelProsContras() {
+      const val = document.getElementById("escenario-gerencial").value;
+      const prosEl = document.getElementById("texto-pros");
+      const contrasEl = document.getElementById("texto-contras");
+
+      if (escenariosInfo[val]) {
+        prosEl.textContent = escenariosInfo[val].pros;
+        contrasEl.textContent = escenariosInfo[val].contras;
+      } else {
+        prosEl.textContent = "Selecciona un porcentaje sugerido arriba (5%, 10% o 15%) para ver sus ventajas y cuándo conviene aplicarlo.";
+        contrasEl.textContent = "Aquí verás qué comprometes al elegir un porcentaje muy bajo (riesgo de quedarte corto) o muy alto (presupuesto menos competitivo).";
+      }
+    }
+
+    function aplicarEscenarioGerencial() {
+      const val = document.getElementById("escenario-gerencial").value;
+      appData.escenarioGerencial = val;
+      actualizarPanelProsContras();
+
+      if (escenariosInfo[val]) {
+        document.getElementById("pct-gerencial").value = val;
+        document.getElementById("just-gerencial").value = escenariosInfo[val].justificacion;
+      }
+      guardarYCalcular();
+    }
+
+    function cambiarTab(id, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+      renderizarTodo();
+    }
+
+    function imprimirResumen() {
+      renderizarTodo();
+      window.print();
+    }
+
+    function cargarInputs() {
+      document.getElementById("proy-nombre").value = appData.proyecto.nombre;
+      document.getElementById("proy-responsable").value = appData.proyecto.responsable;
+      document.getElementById("proy-patrocinador").value = appData.proyecto.patrocinador;
+      document.getElementById("proy-inicio").value = appData.proyecto.inicio;
+      document.getElementById("proy-fin").value = appData.proyecto.fin;
+      document.getElementById("proy-moneda").value = appData.proyecto.moneda || "MXN";
+      document.getElementById("proy-objetivo").value = appData.proyecto.objetivo;
+      document.getElementById("escenario-gerencial").value = appData.escenarioGerencial || "custom";
+      document.getElementById("pct-gerencial").value = appData.pctGerencial;
+      document.getElementById("auth-gerencial").value = appData.authGerencial;
+      document.getElementById("just-gerencial").value = appData.justGerencial;
+      actualizarPanelProsContras();
+    }
+
+    function guardarYCalcular() {
+      appData.proyecto.nombre = document.getElementById("proy-nombre").value;
+      appData.proyecto.responsable = document.getElementById("proy-responsable").value;
+      appData.proyecto.patrocinador = document.getElementById("proy-patrocinador").value;
+      appData.proyecto.inicio = document.getElementById("proy-inicio").value;
+      appData.proyecto.fin = document.getElementById("proy-fin").value;
+      appData.proyecto.moneda = document.getElementById("proy-moneda").value;
+      appData.proyecto.objetivo = document.getElementById("proy-objetivo").value;
+      appData.pctGerencial = document.getElementById("pct-gerencial").value;
+      appData.authGerencial = document.getElementById("auth-gerencial").value;
+      appData.justGerencial = document.getElementById("just-gerencial").value;
+
+      const pctStr = String(appData.pctGerencial);
+      if (escenariosInfo[pctStr]) {
+        appData.escenarioGerencial = pctStr;
+        document.getElementById("escenario-gerencial").value = pctStr;
+      } else {
+        appData.escenarioGerencial = "custom";
+        document.getElementById("escenario-gerencial").value = "custom";
+      }
+      actualizarPanelProsContras();
+
+      localStorage.setItem("u4a3_v5", JSON.stringify(appData));
+      renderizarTodo();
+    }
+
+    function agregarWBS() {
+      const id = document.getElementById("wbs-id").value.trim();
+      const padre = document.getElementById("wbs-padre").value;
+      const nombre = document.getElementById("wbs-nombre").value.trim();
+      const resp = document.getElementById("wbs-resp").value.trim();
+      if (!id || !nombre) return alert("Escribe al menos el ID y el nombre del entregable.");
+      if (appData.wbs.some(w => w.id === id)) return alert("Ese ID WBS ya existe.");
+
+      appData.wbs.push({ id, padre, nombre, resp });
+      document.getElementById("wbs-id").value = "";
+      document.getElementById("wbs-nombre").value = "";
+      document.getElementById("wbs-resp").value = "";
+      guardarYCalcular();
+    }
+
+    function eliminarWBS(i) {
+      const idEliminado = appData.wbs[i].id;
+      const tieneHijos = appData.wbs.some(w => w.padre === idEliminado);
+      if (tieneHijos) return alert(`No puedes eliminar ${idEliminado} porque tiene sub-actividades hijas. Elimina primero sus hijos.`);
+      appData.wbs.splice(i, 1);
+      guardarYCalcular();
+    }
+
+    function agregarRecurso() {
+      const id = document.getElementById("rec-id").value.trim();
+      const tipo = document.getElementById("rec-tipo").value;
+      const nombre = document.getElementById("rec-nombre").value.trim();
+      const puesto = document.getElementById("rec-puesto").value.trim();
+      const unidad = document.getElementById("rec-unidad").value.trim();
+      const tarifa = parseFloat(document.getElementById("rec-tarifa").value) || 0;
+      if (!id || !nombre || !puesto || tarifa <= 0) return alert("Completa ID, Nombre, Puesto/Rol y una tarifa mayor a 0.");
+      if (appData.recursos.some(r => r.id === id)) return alert("Ese ID de recurso ya existe.");
+
+      appData.recursos.push({ id, tipo, nombre, puesto, unidad, tarifa });
+      document.getElementById("rec-id").value = "";
+      document.getElementById("rec-nombre").value = "";
+      document.getElementById("rec-puesto").value = "";
+      document.getElementById("rec-unidad").value = "";
+      document.getElementById("rec-tarifa").value = "";
+      guardarYCalcular();
+    }
+
+    function eliminarRecurso(i) {
+      appData.recursos.splice(i, 1);
+      guardarYCalcular();
+    }
+
+    function agregarEstimacion() {
+      const wbs = document.getElementById("est-wbs").value;
+      const rec = document.getElementById("est-rec").value;
+      const cant = parseFloat(document.getElementById("est-cant").value) || 0;
+      const supuesto = document.getElementById("est-supuesto").value.trim();
+      if (!wbs || !rec || cant <= 0) return alert("Agrega primero actividades y recursos, y pon una cantidad mayor a 0.");
+
+      appData.estimaciones.push({ wbs, rec, cant, supuesto });
+      document.getElementById("est-cant").value = "";
+      document.getElementById("est-supuesto").value = "";
+      guardarYCalcular();
+    }
+
+    function eliminarEstimacion(i) {
+      appData.estimaciones.splice(i, 1);
+      guardarYCalcular();
+    }
+
+    function agregarIndirecto() {
+      const concepto = document.getElementById("ind-concepto").value.trim();
+      const mensual = parseFloat(document.getElementById("ind-mensual").value) || 0;
+      if (!concepto || mensual <= 0) return alert("Escribe el concepto y su costo mensual mayor a 0.");
+
+      appData.indirectos.push({ concepto, mensual });
+      document.getElementById("ind-concepto").value = "";
+      document.getElementById("ind-mensual").value = "";
+      guardarYCalcular();
+    }
+
+    function eliminarIndirecto(i) {
+      appData.indirectos.splice(i, 1);
+      guardarYCalcular();
+    }
+
+    function agregarRiesgo() {
+      const id = document.getElementById("rsk-id").value.trim();
+      const wbs = document.getElementById("rsk-wbs").value;
+      const desc = document.getElementById("rsk-desc").value.trim();
+      const prob = parseFloat(document.getElementById("rsk-prob").value) || 0;
+      const imp = parseFloat(document.getElementById("rsk-imp").value) || 0;
+      const resp = document.getElementById("rsk-resp").value.trim();
+      if (!id || !desc || prob <= 0 || prob > 100 || imp <= 0) return alert("Revisa los datos del riesgo (probabilidad entre 1 y 100%).");
+
+      appData.riesgos.push({ id, wbs, desc, prob, imp, resp });
+      document.getElementById("rsk-id").value = "";
+      document.getElementById("rsk-desc").value = "";
+      document.getElementById("rsk-prob").value = "";
+      document.getElementById("rsk-imp").value = "";
+      document.getElementById("rsk-resp").value = "";
+      guardarYCalcular();
+    }
+
+    function eliminarRiesgo(i) {
+      appData.riesgos.splice(i, 1);
+      guardarYCalcular();
+    }
+
+    function renderizarTodo() {
+      const dur = calcularDuracion();
+      document.getElementById("duracion-calculada").textContent = dur.texto;
+
+      const badge = document.getElementById("badge-estado");
+      const execBadge = document.getElementById("exec-estado");
+      const textoEstado = `${appData.proyecto.version} / ${appData.proyecto.estado}`;
+      const claseEstado = appData.proyecto.estado === "Aprobado" ? "status-pill status-aprobado" : "status-pill status-propuesto";
+      badge.textContent = textoEstado;
+      badge.className = claseEstado;
+      execBadge.textContent = textoEstado;
+      execBadge.className = claseEstado;
+
+      const tbodyWBS = document.getElementById("tabla-wbs");
+      const selPadreWBS = document.getElementById("wbs-padre");
+      const selEstWBS = document.getElementById("est-wbs");
+      const selRskWBS = document.getElementById("rsk-wbs");
+
+      tbodyWBS.innerHTML = "";
+      selPadreWBS.innerHTML = `<option value="">Ninguno (Nivel Raíz)</option>`;
+      selEstWBS.innerHTML = "";
+      selRskWBS.innerHTML = "";
+
+      if (appData.wbs.length === 0) {
+        tbodyWBS.innerHTML = `<tr class="empty-row"><td colspan="5">Aún no has agregado actividades a la WBS.</td></tr>`;
+        selEstWBS.innerHTML = `<option value="">-- Agrega una actividad primero --</option>`;
+        selRskWBS.innerHTML = `<option value="">-- Agrega una actividad primero --</option>`;
+      } else {
+        appData.wbs.forEach((w, i) => {
+          tbodyWBS.innerHTML += `
+            <tr>
+              <td><strong>${w.id}</strong></td>
+              <td>${w.padre || "Raíz"}</td>
+              <td>${w.nombre}</td>
+              <td>${w.resp || "-"}</td>
+              <td class="text-right"><button class="btn btn-danger" onclick="eliminarWBS(${i})">X</button></td>
+            </tr>`;
+          const opt = `<option value="${w.id}">${w.id} - ${w.nombre}</option>`;
+          selPadreWBS.innerHTML += opt;
+          selEstWBS.innerHTML += opt;
+          selRskWBS.innerHTML += opt;
+        });
+      }
+
+      const tbodyRec = document.getElementById("tabla-recursos");
+      const selEstRec = document.getElementById("est-rec");
+      const tbodyExecEquipo = document.getElementById("tabla-exec-equipo");
+      tbodyRec.innerHTML = "";
+      selEstRec.innerHTML = "";
+      tbodyExecEquipo.innerHTML = "";
+
+      if (appData.recursos.length === 0) {
+        tbodyRec.innerHTML = `<tr class="empty-row"><td colspan="7">Aún no has agregado recursos al catálogo.</td></tr>`;
+        selEstRec.innerHTML = `<option value="">-- Agrega un recurso primero --</option>`;
+        tbodyExecEquipo.innerHTML = `<tr class="empty-row"><td colspan="3">Sin equipo o recursos registrados.</td></tr>`;
+      } else {
+        appData.recursos.forEach((r, i) => {
+          tbodyRec.innerHTML += `
+            <tr>
+              <td><strong>${r.id}</strong></td>
+              <td>${r.tipo}</td>
+              <td>${r.nombre}</td>
+              <td>${r.puesto}</td>
+              <td>${r.unidad || "-"}</td>
+              <td class="text-right">${fmt(r.tarifa)}</td>
+              <td class="text-right"><button class="btn btn-danger" onclick="eliminarRecurso(${i})">X</button></td>
+            </tr>`;
+          selEstRec.innerHTML += `<option value="${r.id}">${r.nombre} (${r.puesto}) - ${fmt(r.tarifa)}</option>`;
+          tbodyExecEquipo.innerHTML += `
+            <tr>
+              <td><strong>${r.nombre}</strong></td>
+              <td>${r.puesto}</td>
+              <td>${r.tipo}</td>
+            </tr>`;
+        });
+      }
+
+      const tbodyEst = document.getElementById("tabla-estimaciones");
+      tbodyEst.innerHTML = "";
+      let totalDirectos = 0;
+
+      if (appData.estimaciones.length === 0) {
+        tbodyEst.innerHTML = `<tr class="empty-row"><td colspan="7">Sin costos directos registrados todavía.</td></tr>`;
+      } else {
+        appData.estimaciones.forEach((e, i) => {
+          const recObj = appData.recursos.find(r => r.id === e.rec) || { nombre: e.rec, puesto: "", tarifa: 0, unidad: "" };
+          const importe = e.cant * recObj.tarifa;
+          totalDirectos += importe;
+          tbodyEst.innerHTML += `
+            <tr>
+              <td><strong>${e.wbs}</strong></td>
+              <td><strong>${recObj.nombre}</strong> — ${recObj.puesto}</td>
+              <td>${e.supuesto || "-"}</td>
+              <td class="text-right">${e.cant} ${recObj.unidad}</td>
+              <td class="text-right">${fmt(recObj.tarifa)}</td>
+              <td class="text-right"><strong>${fmt(importe)}</strong></td>
+              <td class="text-right"><button class="btn btn-danger" onclick="eliminarEstimacion(${i})">X</button></td>
+            </tr>`;
+        });
+      }
+
+      tbodyEst.innerHTML += `
+        <tr class="total-row">
+          <td colspan="5">TOTAL COSTOS DIRECTOS</td>
+          <td class="text-right">${fmt(totalDirectos)}</td>
+          <td></td>
+        </tr>`;
+
+      const tbodyIndDet = document.getElementById("tabla-indirectos-detalle");
+      tbodyIndDet.innerHTML = "";
+      let totalIndirectos = 0;
+
+      if (appData.indirectos.length === 0) {
+        tbodyIndDet.innerHTML = `<tr class="empty-row"><td colspan="5">Sin gastos indirectos registrados.</td></tr>`;
+      } else {
+        appData.indirectos.forEach((ind, i) => {
+          const totalConcepto = ind.mensual * dur.mesesDecimal;
+          totalIndirectos += totalConcepto;
+          tbodyIndDet.innerHTML += `
+            <tr>
+              <td>${ind.concepto}</td>
+              <td class="text-right">${fmt(ind.mensual)}</td>
+              <td class="text-right">${dur.mesesDecimal}</td>
+              <td class="text-right"><strong>${fmt(totalConcepto)}</strong></td>
+              <td class="text-right"><button class="btn btn-danger" onclick="eliminarIndirecto(${i})">X</button></td>
+            </tr>`;
+        });
+      }
+
+      const tasaIndirectaReal = totalDirectos > 0 ? (totalIndirectos / totalDirectos) : 0;
+      tbodyIndDet.innerHTML += `
+        <tr class="total-row">
+          <td colspan="3">TOTAL INDIRECTOS (Equivale al ${(tasaIndirectaReal * 100).toFixed(1)}% de directos)</td>
+          <td class="text-right">${fmt(totalIndirectos)}</td>
+          <td></td>
+        </tr>`;
+
+      const tbodyCons = document.getElementById("tabla-consolidacion");
+      tbodyCons.innerHTML = "";
+      let filasCons = 0;
+
+      appData.wbs.forEach(w => {
+        const dirWBS = appData.estimaciones
+          .filter(e => e.wbs === w.id)
+          .reduce((acc, e) => {
+            const r = appData.recursos.find(rec => rec.id === e.rec);
+            return acc + (e.cant * (r ? r.tarifa : 0));
+          }, 0);
+
+        if (dirWBS > 0) {
+          filasCons++;
+          const indWBS = dirWBS * tasaIndirectaReal;
+          tbodyCons.innerHTML += `
+            <tr>
+              <td><strong>${w.id}</strong></td>
+              <td>${w.nombre}</td>
+              <td class="text-right">${fmt(dirWBS)}</td>
+              <td class="text-right">${fmt(indWBS)}</td>
+              <td class="text-right"><strong>${fmt(dirWBS + indWBS)}</strong></td>
+            </tr>`;
+        }
+      });
+
+      if (filasCons === 0) {
+        tbodyCons.innerHTML = `<tr class="empty-row"><td colspan="5">Asigna costos directos arriba para ver el prorrateo por actividad.</td></tr>`;
+      }
+
+      const costoTrabajo = totalDirectos + totalIndirectos;
+      tbodyCons.innerHTML += `
+        <tr class="total-row">
+          <td colspan="2">COSTO ESTIMADO DEL TRABAJO</td>
+          <td class="text-right">${fmt(totalDirectos)}</td>
+          <td class="text-right">${fmt(totalIndirectos)}</td>
+          <td class="text-right">${fmt(costoTrabajo)}</td>
+        </tr>`;
+
+      const tbodyRsk = document.getElementById("tabla-riesgos");
+      tbodyRsk.innerHTML = "";
+      let reservaContingencia = 0;
+
+      if (appData.riesgos.length === 0) {
+        tbodyRsk.innerHTML = `<tr class="empty-row"><td colspan="8">Sin riesgos registrados todavía.</td></tr>`;
+      } else {
+        appData.riesgos.forEach((r, i) => {
+          const vme = (r.prob / 100) * r.imp;
+          reservaContingencia += vme;
+          tbodyRsk.innerHTML += `
+            <tr>
+              <td><strong>${r.id}</strong></td>
+              <td>${r.wbs}</td>
+              <td>${r.desc}</td>
+              <td>${r.resp || "-"}</td>
+              <td class="text-right">${r.prob}%</td>
+              <td class="text-right">${fmt(r.imp)}</td>
+              <td class="text-right"><strong>${fmt(vme)}</strong></td>
+              <td class="text-right"><button class="btn btn-danger" onclick="eliminarRiesgo(${i})">X</button></td>
+            </tr>`;
+        });
+      }
+
+      tbodyRsk.innerHTML += `
+        <tr class="total-row">
+          <td colspan="6">RESERVA DE CONTINGENCIA</td>
+          <td class="text-right">${fmt(reservaContingencia)}</td>
+          <td></td>
+        </tr>`;
+
+      const pctGer = parseFloat(appData.pctGerencial) || 0;
+      const lineaBase = costoTrabajo + reservaContingencia;
+      const reservaGerencial = lineaBase * (pctGer / 100);
+      const presupuestoTotal = lineaBase + reservaGerencial;
+
+      document.getElementById("exec-nombre").textContent = appData.proyecto.nombre || "Sin nombre definido";
+      document.getElementById("exec-responsable").textContent = appData.proyecto.responsable || "Sin responsable";
+      document.getElementById("exec-patrocinador").textContent = appData.proyecto.patrocinador || "Sin patrocinador";
+      const rangoFechas = (appData.proyecto.inicio && appData.proyecto.fin)
+        ? `${appData.proyecto.inicio} al ${appData.proyecto.fin} — ${dur.texto}`
+        : "Fechas no definidas";
+      document.getElementById("exec-tiempo").textContent = rangoFechas;
+      document.getElementById("exec-objetivo").textContent = appData.proyecto.objetivo || "Sin objetivo definido";
+
+      document.getElementById("kpi-trabajo").textContent = fmt(costoTrabajo);
+      document.getElementById("kpi-contingencia").textContent = fmt(reservaContingencia);
+      document.getElementById("kpi-lineabase").textContent = fmt(lineaBase);
+      document.getElementById("kpi-total").textContent = fmt(presupuestoTotal);
+
+      document.getElementById("exec-tasa-ind").textContent = `Indirectos reales: ${(tasaIndirectaReal * 100).toFixed(1)}% sobre directos | Reserva gerencial: ${pctGer}% sobre línea base`;
+      document.getElementById("exec-justificacion-gerencial").innerHTML = `<strong>Criterio de Reserva Gerencial (${pctGer}%):</strong> ${appData.justGerencial || "Sin justificación capturada todavía."}`;
+
+      document.getElementById("int-directos").textContent = fmt(totalDirectos);
+      document.getElementById("int-indirectos").textContent = fmt(totalIndirectos);
+      document.getElementById("int-trabajo").textContent = fmt(costoTrabajo);
+      document.getElementById("int-contingencia").textContent = fmt(reservaContingencia);
+      document.getElementById("int-lineabase").textContent = fmt(lineaBase);
+      document.getElementById("int-gerencial").textContent = fmt(reservaGerencial);
+      document.getElementById("int-total").textContent = fmt(presupuestoTotal);
+
+      const barra = document.getElementById("barra-composicion");
+      const leyenda = document.getElementById("leyenda-composicion");
+      if (presupuestoTotal > 0) {
+        const pDir = ((totalDirectos / presupuestoTotal) * 100).toFixed(1);
+        const pInd = ((totalIndirectos / presupuestoTotal) * 100).toFixed(1);
+        const pCon = ((reservaContingencia / presupuestoTotal) * 100).toFixed(1);
+        const pGer = ((reservaGerencial / presupuestoTotal) * 100).toFixed(1);
+
+        barra.innerHTML = `
+          <div class="bar-segment" style="width:${pDir}%; background:#ff6b00;"></div>
+          <div class="bar-segment" style="width:${pInd}%; background:#ffffff;"></div>
+          <div class="bar-segment" style="width:${pCon}%; background:#888888;"></div>
+          <div class="bar-segment" style="width:${pGer}%; background:#3d3d3d;"></div>
+        `;
+        leyenda.innerHTML = `
+          <div class="legend-item"><span class="dot" style="background:#ff6b00;"></span> Directos (${pDir}%)</div>
+          <div class="legend-item"><span class="dot" style="background:#ffffff;"></span> Indirectos (${pInd}%)</div>
+          <div class="legend-item"><span class="dot" style="background:#888888;"></span> Contingencia (${pCon}%)</div>
+          <div class="legend-item"><span class="dot" style="background:#3d3d3d; border:1px solid #666;"></span> Gerencial (${pGer}%)</div>
+        `;
+      } else {
+        barra.innerHTML = "";
+        leyenda.innerHTML = `<small style="color:var(--placeholder);">Llena tus costos para ver la distribución porcentual.</small>`;
+      }
+
+      if (!appData.historial || appData.historial.length === 0) {
+        appData.historial = [{ version: "V0.1", estado: "Propuesto", total: 0 }];
+      }
+      appData.historial[0].total = presupuestoTotal;
+      const tbodyVer = document.getElementById("tabla-versiones");
+      tbodyVer.innerHTML = "";
+      appData.historial.forEach(h => {
+        tbodyVer.innerHTML += `
+          <tr>
+            <td><strong>${h.version}</strong></td>
+            <td>${h.estado}</td>
+            <td class="text-right">${fmt(h.total)}</td>
+          </tr>`;
+      });
+    }
+
+    function aprobarPresupuesto() {
+      const totalActual = appData.historial[0].total;
+      appData.proyecto.estado = "Aprobado";
+      appData.proyecto.version = "V1.0";
+      if (!appData.historial.some(h => h.version === "V1.0")) {
+        appData.historial.push({ version: "V1.0", estado: "Aprobado", total: totalActual });
+      }
+      guardarYCalcular();
+    }
+
+    function revertirPropuesta() {
+      appData.proyecto.estado = "Propuesto";
+      appData.proyecto.version = "V0.1";
+      appData.historial = appData.historial.filter(h => h.version === "V0.1");
+      guardarYCalcular();
+    }
+
+    function cargarPolaris() {
+      if (confirm("¿Cargar los datos del proyecto POLARIS?")) {
+        appData = JSON.parse(JSON.stringify(datosPolaris));
+        cargarInputs();
+        guardarYCalcular();
+      }
+    }
+
+    function limpiarTodo() {
+      if (confirm("¿Vaciar toda la plantilla?")) {
+        appData = JSON.parse(JSON.stringify(estadoInicial));
+        localStorage.removeItem("u4a3_v5");
+        cargarInputs();
+        renderizarTodo();
+      }
+    }
+
+    function exportarJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "presupuesto_u4a3.json";
+      a.click();
+    }
+
+    function importarJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.proyecto || !Array.isArray(parsed.wbs)) {
+            return alert("El archivo JSON no tiene una estructura de presupuesto válida.");
+          }
+          appData = Object.assign(JSON.parse(JSON.stringify(estadoInicial)), parsed);
+          cargarInputs();
+          guardarYCalcular();
+          alert("Archivo JSON importado correctamente.");
+        } catch (err) {
+          alert("No se pudo leer el archivo JSON.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    cargarInputs();
+    renderizarTodo();
+  </script>
+</body>
+</html>
